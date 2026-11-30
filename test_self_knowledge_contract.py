@@ -321,7 +321,7 @@ class SelfKnowledgeSnapshotTests(unittest.TestCase):
         model = service.get_self_model()
         self.assertEqual(model["models"], model_registry_snapshot()["routes"])
         self.assertIn(
-            {"provider": "gemini", "model": "gemini-3.1-pro-preview", "role": "reasoning"},
+            {"provider": "gemini", "model": "gemini-3.8-flash", "role": "reasoning"},
             model["models"],
         )
     def test_runtime_model_routes_are_registry_backed(self):
@@ -329,13 +329,13 @@ class SelfKnowledgeSnapshotTests(unittest.TestCase):
         snapshot = model_registry_snapshot()
         routes = {(row["provider"], row["model"], row["role"]) for row in snapshot["routes"]}
         self.assertIn(("gemini", "gemini-3.8-flash", "primary_chat"), routes)
-        self.assertIn(("gemini", "gemini-3.1-pro-preview", "reasoning"), routes)
-        self.assertIn(("gemini", "gemini-flash-latest", "chat_fallback_variant"), routes)
+        self.assertIn(("gemini", "gemini-3.8-flash", "reasoning"), routes)
+        self.assertIn(("gemini", "gemini-3.5-flash-lite", "chat_fallback_variant"), routes)
         self.assertIn(("groq", "openai/gpt-oss-120b", "fallback"), routes)
         self.assertIn(("groq", "openai/gpt-oss-20b", "fallback"), routes)
-        self.assertIn(("groq", "qwen/qwen3.8-27b", "fallback"), routes)
+        self.assertNotIn(("groq", "qwen/qwen3.8-27b", "fallback"), routes)
         self.assertIn(("openrouter", "openrouter/free", "fallback_dynamic"), routes)
-        self.assertIn(("mistral", "mistral-small-latest", "fallback"), routes)
+        self.assertNotIn(("mistral", "mistral-small-latest", "fallback"), routes)
         self.assertIn(("gemini", "gemini-embedding-2", "memory_embedding"), routes)
 
     def test_self_model_rejects_manual_derived_registry_updates(self):
