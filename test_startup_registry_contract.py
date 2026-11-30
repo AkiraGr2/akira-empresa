@@ -62,7 +62,7 @@ class StartupRegistryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(keys), len(set(keys)))
         for model in GROQ_FALLBACK_MODELS:
             self.assertIn(('groq', model, 'fallback'), keys)
-        self.assertIn(('groq', 'llama-3.1-8b-instant', 'voice_fast'), keys)
+        self.assertIn(('groq', GROQ_FALLBACK_MODELS[0], 'voice_fast'), keys)
 
     def test_runtime_agent_checks_accept_current_contract_and_reject_drift(self):
         from agent_contracts import AGENT_CONTRACTS

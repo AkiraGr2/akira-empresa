@@ -2534,7 +2534,7 @@ async def runtime_capabilities():
     """Contrato de capacidades reales, sin secretos ni promesas de cuota gratuita."""
     try:
         inventory = provider_key_inventory()
-        chat_ready = any(inventory.values())
+        chat_ready = any(inventory.get(p, 0) for p in ("gemini", "groq", "openrouter"))
     except Exception:
         chat_ready = False
     return {
@@ -9080,7 +9080,7 @@ Responde como Akira:"""
             except Exception as e:
                 code = _log_gemini_error("chat", m, key, e)
                 if code in (401, 402, 403, 429, 500, 502, 503, 504) or isinstance(e, TimeoutError):
-                    _mark_key_failed(key, seconds=30 if code != 429 else 120)
+                    _mark_key_failed(key, seconds=(3600 if code in (401, 402, 403) else 120 if code == 429 else 30))
                     return None
                 # Un 429 no invalida las otras credenciales Gemini.
                 # Seguimos con la siguiente key para soportar proyectos separados.
