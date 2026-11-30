@@ -38,11 +38,11 @@ class ProviderFailoverRegressionTests(unittest.TestCase):
         self.assertIn('os.getenv(f"OPENROUTER_API_KEY_{i}"', self.source)
 
 
-    def test_mistral_is_optional_fourth_provider(self):
+    def test_mistral_inference_is_disabled_for_free_only(self):
         self.assertIn("def get_mistral_keys():", self.source)
         self.assertIn("def _pick_mistral_keys():", self.source)
         self.assertIn("def get_mistral_fallback(", self.source)
-        self.assertIn('"https://api.mistral.ai/v1/chat/completions"', self.source)
+        self.assertNotIn("requests.post", self._function_source("get_mistral_fallback"))
         self.assertIn("MISTRAL_MODEL_ROUTE", self.source)
         self.assertGreaterEqual(self.source.count("get_mistral_fallback"), 3)
 
@@ -66,9 +66,9 @@ class ProviderFailoverRegressionTests(unittest.TestCase):
         # SSE is transport-only and must delegate to chat rather than duplicate
         # a second copy of the provider fallback text.
         self.assertNotIn("Keys agotadas. {str(ge)[:120]}", chat)
-        self.assertIn("No fue posible obtener respuesta de ningún proveedor configurado.", chat)
+        self.assertIn("Los proveedores gratuitos no pudieron responder ahora.", chat)
         self.assertNotIn("Keys agotadas. {str(ge)[:120]}", stream)
-        self.assertNotIn("No fue posible obtener respuesta de ningún proveedor configurado.", stream)
+        self.assertNotIn("Los proveedores gratuitos no pudieron responder ahora.", stream)
         self.assertIn("result = await chat(cloned_request)", stream)
 
     def test_backend_workflow_runs_this_regression_suite(self):

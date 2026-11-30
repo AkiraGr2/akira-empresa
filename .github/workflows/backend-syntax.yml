@@ -43,6 +43,7 @@ jobs:
       - name: Test provider failover
         run: |
           python -m unittest test_provider_failover -v
+          python -m unittest test_chat_provider_budget -v
 
       - name: Test identity root contract
         run: |

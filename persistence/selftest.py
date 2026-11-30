@@ -892,7 +892,6 @@ def run_logic_tests(service, fresh_service_factory=None):
             ("gemini", GEMINI_CHAT_FALLBACK_VARIANT, "chat_fallback_variant"),
             *(("groq", model, "fallback") for model in GROQ_FALLBACK_MODELS),
             ("openrouter", OPENROUTER_MODEL_ROUTE, "fallback_dynamic"),
-            ("mistral", MISTRAL_MODEL_ROUTE, "fallback"),
             ("gemini", MEMORY_EMBEDDING_MODEL, "memory_embedding"),
         }
         missing = sorted(expected - routes)
