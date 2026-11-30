@@ -9,16 +9,12 @@ MODEL_ROUTE_SCHEMA_VERSION = "model_route.v1"
 
 MODEL_ROUTES = (
     {"provider": "gemini", "model": "gemini-3.8-flash", "role": "primary_chat"},
-    {"provider": "gemini", "model": "gemini-3.1-pro-preview", "role": "reasoning"},
-    {"provider": "gemini", "model": "gemini-flash-latest", "role": "chat_fallback_variant"},
-    {"provider": "groq", "model": "llama-3.1-8b-instant", "role": "voice_fast"},
-    {"provider": "groq", "model": "llama-3.1-8b-instant", "role": "fallback"},
-    {"provider": "groq", "model": "llama-3.3-70b-versatile", "role": "fallback"},
-    {"provider": "groq", "model": "openai/gpt-oss-120b", "role": "fallback"},
+    {"provider": "gemini", "model": "gemini-3.8-flash", "role": "reasoning"},
+    {"provider": "gemini", "model": "gemini-3.5-flash-lite", "role": "chat_fallback_variant"},
+    {"provider": "groq", "model": "openai/gpt-oss-20b", "role": "voice_fast"},
     {"provider": "groq", "model": "openai/gpt-oss-20b", "role": "fallback"},
-    {"provider": "groq", "model": "qwen/qwen3.8-27b", "role": "fallback"},
+    {"provider": "groq", "model": "openai/gpt-oss-120b", "role": "fallback"},
     {"provider": "openrouter", "model": "openrouter/free", "role": "fallback_dynamic"},
-    {"provider": "mistral", "model": "mistral-small-latest", "role": "fallback"},
     {"provider": "gemini", "model": "gemini-embedding-2", "role": "memory_embedding"},
 )
 
@@ -30,14 +26,11 @@ def model_registry_snapshot():
     }
 
 PRIMARY_CHAT_MODEL = "gemini-3.8-flash"
-GEMINI_REASONING_MODEL = "gemini-3.1-pro-preview"
-GEMINI_CHAT_FALLBACK_VARIANT = "gemini-flash-latest"
+GEMINI_REASONING_MODEL = "gemini-3.8-flash"
+GEMINI_CHAT_FALLBACK_VARIANT = "gemini-3.5-flash-lite"
 GROQ_FALLBACK_MODELS = (
-    "llama-3.1-8b-instant",
-    "llama-3.3-70b-versatile",
-    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
-    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-120b",
 )
 OPENROUTER_MODEL_ROUTE = "openrouter/free"
 MISTRAL_MODEL_ROUTE = "mistral-small-latest"
